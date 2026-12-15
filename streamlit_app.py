@@ -4,7 +4,7 @@ import os
 import re
 import unicodedata
 from pathlib import Path
-from typing import TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -48,6 +48,12 @@ PROMPT = """당신은 초등학교 돌봄교실, 방과후교실, 늘봄교실 �
 class ContextDocument(TypedDict):
     source: str
     content: str
+
+
+class ChatMessage(TypedDict):
+    role: Literal["user", "assistant"]
+    content: str
+    source_documents: NotRequired[list[ContextDocument]]
 
 
 class ResponseDict(TypedDict):
@@ -185,10 +191,11 @@ def main():
     show_document_list(db)
     if st.button("채팅 기록 지우기", key="clear_chat") or "messages" not in st.session_state:
         st.session_state.messages = [
-            {"role": "assistant", "content": "무엇을 도와드릴까요?"}
+            ChatMessage(role="assistant", content="무엇을 도와드릴까요?")
         ]
 
-    for message in st.session_state.messages:
+    messages: list[ChatMessage] = st.session_state.messages
+    for message in messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
             show_sources(message.get("source_documents", []))
@@ -197,14 +204,14 @@ def main():
     if not prompt or not prompt.strip():
         return
 
-    st.session_state.messages.append({"role": "user", "content": prompt})
+    messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
         try:
             with st.spinner("답변을 생성하고 있습니다..."):
-                response = answer_question(prompt, db)
+                response: ResponseDict = answer_question(prompt, db)
         except Exception:
             logger.exception("문서 검색 또는 답변 생성 실패")
             response = {
@@ -213,7 +220,7 @@ def main():
             }
         st.markdown(response["output_text"])
         show_sources(response["source_documents"])
-        st.session_state.messages.append(
+        messages.append(
             {
                 "role": "assistant",
                 "content": response["output_text"],
