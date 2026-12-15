@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 INDEX_DIR = ROOT / "faiss_index"
 LOGO = ROOT / "nb_small.png"
 EMBEDDING_MODEL = "text-embedding-3-large"
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 MIN_SIMILARITY = 0.5
 
 PROMPT = """당신은 초등학교 돌봄교실, 방과후교실, 늘봄교실 운영에 관한 전문가입니다.

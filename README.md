@@ -24,7 +24,7 @@ GOOGLE_API_KEY=your_google_api_key
 ```
 
 - OpenAI의 `text-embedding-3-large`가 챗봇의 질문과 변환기에서 추출한 PDF 텍스트를 벡터로 변환합니다.
-- Google Gemini가 질문과 검색된 본문을 받아 답변합니다. 기본 모델은 `gemini-3.5-flash-lite`이며 `.env`의 `GEMINI_MODEL`로 변경할 수 있습니다. 변환기에는 Google 키가 필요하지 않습니다.
+- Google Gemini가 질문과 검색된 본문을 받아 답변합니다. 기본 모델은 `gemini-3.8-flash`이며 `.env`의 `GEMINI_MODEL`로 변경할 수 있습니다. 변환기에는 Google 키가 필요하지 않습니다.
 
 ## 챗봇 실행
 
